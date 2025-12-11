@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fonctionnalités de l'application de gestion MD COLOR">
+  <meta name="author" content="Jean-Claude Lugo">
+  <title>Fonctionnalités ND COLOR - Application de gestion de salon</title>
+  
+  <!-- Bootstrap 5.3.0 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  
+  <style>
+    /* ===============================================
+       VARIABLES CSS PERSONNALISÉES - THÈME MD COLOR
+       =============================================== */
+    :root {
+      /* Palette de couleurs MD COLOR */
+      --violet-1: #a35bd8;
+      --violet-2: #7057ff;
+      --rose-1: #ffb6a1;
+      --rose-2: #ff89c2;
+      --or-1: #ffe08a;
+      --or-2: #ffd15a;
+      --dark-bg: #0a0610;
+      --bg-2: #140a1e;
+      --bg-3: #1c0f29;
+      --light-text: #fbf6ff;
+      --accent-color: #a35bd8;
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      --card-hover-shadow: 0 15px 40px rgba(163, 91, 216, 0.3);
+      --transition-speed: 0.3s;
+      
+      /* Gradients nobles */
+      --grad-royal: linear-gradient(135deg, #7057ff, #a35bd8, #ff89c2);
+      --grad-rose: linear-gradient(135deg, #ffb6a1, #f7a3d6, #ff7db1);
+      --grad-gold: linear-gradient(135deg, #fff4c6, #ffe08a, #ffd15a);
+      --grad-bg: radial-gradient(1800px 900px at -10% -20%, rgba(163,91,216,.18), transparent 60%),
+                radial-gradient(1400px 800px at 110% 0%, rgba(255,141,199,.12), transparent 60%),
+                radial-gradient(1400px 900px at 50% 120%, rgba(255,208,90,.08), transparent 60%),
+                linear-gradient(180deg, #0a0610, #140a1e 45%, #1c0f29);
+    }
+
+    /* ===============================================
+       STYLES DE BASE
+       =============================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--grad-bg);
+      color: var(--light-text);
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Effet de particules en arrière-plan */
+    #particles-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: radial-gradient(ellipse at bottom, #1c0f29 0%, #0a0610 100%);
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 182, 161, 0.5);
+      animation: float linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ===============================================
+       NAVBAR PERSONNALISÉE
+       =============================================== */
+    .navbar-custom {
+      background: rgba(20, 10, 30, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid rgba(163, 91, 216, 0.3);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      transition: all var(--transition-speed);
+    }
+
+    .navbar-custom.scrolled {
+      background: rgba(20, 10, 30, 1);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+      background: var(--grad-royal);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ===============================================
+       HERO SECTION
+       =============================================== */
+    .hero-section {
+      padding: 100px 0 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: var(--grad-royal);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.5rem;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    .hero-subtitle {
+      font-size: 1.3rem;
+      color: rgba(251, 246, 255, 0.9);
+      margin-bottom: 2rem;
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===============================================
+       CARTES PERSONNALISÉES
+       =============================================== */
+    .feature-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      height: 100%;
+      transition: all var(--transition-speed);
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--grad-royal);
+      opacity: 0;
+      transition: opacity var(--transition-speed);
+      z-index: -1;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--card-hover-shadow);
+      border-color: rgba(163, 91, 216, 0.5);
+    }
+
+    .feature-card:hover::before {
+      opacity: 0.1;
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      background: var(--grad-royal);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+      display: inline-block;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    .feature-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--light-text);
+    }
+
+    .feature-description {
+      color: rgba(251, 246, 255, 0.8);
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 1rem;
+    }
+
+    .feature-list li {
+      padding: 0.5rem 0;
+      color: rgba(251, 246, 255, 0.9);
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .feature-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #ffe08a;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    /* ===============================================
+       SECTION TITRE
+       =============================================== */
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: var(--grad-royal);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      display: inline-block;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: var(--grad-royal);
+      border-radius: 2px;
+    }
+
+    /* ===============================================
+       FOOTER
+       =============================================== */
+    footer {
+      background: rgba(20, 10, 30, 0.95);
+      border-top: 2px solid rgba(163, 91, 216, 0.3);
+      padding: 3rem 0 1rem;
+      margin-top: 4rem;
+    }
+
+    .footer-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      background: var(--grad-royal);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    /* ========================================================
+       🚀 BOUTON RETOUR HAUT DE PAGE ÉPOUSTOUFLANT - MD COLOR
+       ======================================================== */
+
+    #scrollTop {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      z-index: 999999;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 182, 161, 0.5);
+      background: linear-gradient(135deg, rgba(163, 91, 216, 0.6), rgba(255, 182, 161, 0.5));
+      backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: 0 10px 40px rgba(163, 91, 216, 0.4), 0 0 0 0 rgba(255, 182, 161, 0.7), inset 0 2px 20px rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      outline: none;
+      overflow: visible;
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: translateY(0) scale(1) rotate(0deg) !important;
+      transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+      animation: floatPulseMD 3s ease-in-out infinite;
+    }
+
+    #scrollTop:hover {
+      background: linear-gradient(135deg, rgba(255, 208, 90, 0.8), rgba(255, 137, 194, 0.7));
+      transform: translateY(-10px) scale(1.15) !important;
+      box-shadow: 0 20px 60px rgba(255, 208, 90, 0.6), 0 0 80px rgba(255, 137, 194, 0.5), inset 0 2px 30px rgba(255, 255, 255, 0.25);
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+
+    #scrollTop:active {
+      transform: translateY(-6px) scale(1.08) !important;
+      transition-duration: 0.1s;
+    }
+
+    #scrollTop:focus-visible {
+      box-shadow: 0 0 0 4px rgba(163, 91, 216, 0.5), 0 20px 60px rgba(163, 91, 216, 0.6);
+    }
+
+    .scroll-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 208, 90, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.6s ease-out;
+    }
+
+    #scrollTop:hover .scroll-ring {
+      animation: ringPulseMD 1.5s ease-out infinite;
+    }
+
+    .scroll-ring-1 { animation-delay: 0s; }
+    .scroll-ring-2 { animation-delay: 0.3s; }
+    .scroll-ring-3 { animation-delay: 0.6s; }
+
+    @keyframes ringPulseMD {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    .scroll-icon-wrapper {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .scroll-arrow {
+      width: 32px;
+      height: 32px;
+      color: #ffffff;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+      transition: transform 0.3s ease;
+    }
+
+    #scrollTop:hover .scroll-arrow {
+      transform: translateY(-3px);
+      animation: arrowBounceMD 0.6s ease-in-out infinite;
+    }
+
+    @keyframes arrowBounceMD {
+      0%, 100% { transform: translateY(-3px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .speed-line {
+      animation: speedDashMD 1s ease-in-out infinite;
+    }
+
+    .speed-line-1 { animation-delay: 0s; }
+    .speed-line-2 { animation-delay: 0.15s; }
+
+    @keyframes speedDashMD {
+      0%, 100% { opacity: 0; transform: translateY(0); }
+      50% { opacity: 0.6; transform: translateY(-4px); }
+    }
+
+    .sparkle-scroll {
+      position: absolute;
+      font-size: 12px;
+      pointer-events: none;
+      opacity: 0;
+      filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
+    }
+
+    #scrollTop:hover .sparkle-scroll {
+      animation: sparkleFloatMD 2s ease-in-out infinite;
+    }
+
+    .sparkle-scroll-1 {
+      top: -8px;
+      right: 8px;
+      animation-delay: 0s;
+    }
+
+    .sparkle-scroll-2 {
+      top: 8px;
+      left: -8px;
+      animation-delay: 0.5s;
+    }
+
+    .sparkle-scroll-3 {
+      bottom: -8px;
+      right: -8px;
+      animation-delay: 1s;
+    }
+
+    @keyframes sparkleFloatMD {
+      0%, 100% { opacity: 0; transform: translateY(0) scale(0.5); }
+      50% { opacity: 1; transform: translateY(-10px) scale(1); }
+    }
+
+    .scroll-tooltip {
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(20, 10, 30, 0.95);
+      color: #ffe08a;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      border: 1px solid rgba(255, 182, 161, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      margin-bottom: 8px;
+    }
+
+    .scroll-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: rgba(20, 10, 30, 0.95);
+    }
+
+    #scrollTop:hover .scroll-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-15px);
+    }
+
+    @keyframes floatPulseMD {
+      0%, 100% { box-shadow: 0 10px 40px rgba(163, 91, 216, 0.4), 0 0 0 0 rgba(255, 182, 161, 0.7), inset 0 2px 20px rgba(255, 255, 255, 0.15); }
+      50% { box-shadow: 0 15px 50px rgba(163, 91, 216, 0.6), 0 0 0 0 rgba(255, 182, 161, 0.7), inset 0 2px 20px rgba(255, 255, 255, 0.15); }
+    }
+
+    #scrollTop::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(255, 208, 90, 0.4) 90deg, transparent 180deg, rgba(163, 91, 216, 0.4) 270deg, transparent 360deg);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+      animation: rotateGlowMD 3s linear infinite;
+    }
+
+    #scrollTop:hover::before {
+      opacity: 1;
+    }
+
+    @keyframes rotateGlowMD {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    #scrollTop::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%);
+      opacity: 0;
+      animation: shimmerMD 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmerMD {
+      0%, 100% { transform: translateX(-100%) rotate(0deg); opacity: 0; }
+      50% { opacity: 0.5; }
+      100% { transform: translateX(100%) rotate(180deg); opacity: 0; }
+    }
+
+    /* ===============================================
+       RESPONSIVE
+       =============================================== */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.1rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .feature-card {
+        margin-bottom: 2rem;
+      }
+
+      #scrollTop {
+        width: 60px;
+        height: 60px;
+        bottom: 30px;
+        right: 30px;
+      }
+
+      .scroll-arrow {
+        width: 28px;
+        height: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fond avec particules animées -->
+  <div id="particles-bg"></div>
+
+  <!-- ===============================================
+       NAVBAR
+       =============================================== -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="bi bi-scissors me-2"></i>ND COLOR
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===============================================
+       HERO SECTION
+       =============================================== -->
+  <section class="hero-section">
+    <div class="container">
+      <h1 class="hero-title">Fonctionnalités ND COLOR</h1>
+      <p class="hero-subtitle">Découvrez toutes les possibilités de votre application de gestion de salon</p>
+    </div>
+  </section>
+
+  <!-- ===============================================
+       SECTION FONCTIONNALITÉS
+       =============================================== -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="section-title mb-5">Ce que permet l'application</h2>
+      
+      <div class="row g-4">
+        
+        <!-- Gestion des Clients -->
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <i class="bi bi-people-fill feature-icon"></i>
+            <h3 class="feature-title">Gestion des Clients</h3>
+            <p class="feature-description">Gérez efficacement votre base de données clients</p>
+            <ul class="feature-list">
+              <li>Ajout de nouveaux clients</li>
+              <li>Modification des informations</li>
+              <li>Suppression de clients</li>
+              <li>Recherche rapide et avancée</li>
+              <li>Historique complet des visites</li>
+              <li>Gestion des coordonnées complètes</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Programme de Fidélité -->
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <i class="bi bi-gift-fill feature-icon"></i>
+            <h3 class="feature-title">Programme de Fidélité</h3>
+            <p class="feature-description">Système de points et récompenses intégré</p>
+            <ul class="feature-list">
+              <li>Attribution automatique de points</li>
+              <li>Gestion des soldes de points</li>
+              <li>Historique des transactions</li>
+              <li>Notifications de paliers atteints</li>
+              <li>Système de récompenses</li>
+              <li>Statistiques de fidélisation</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Rendez-vous -->
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <i class="bi bi-calendar-check-fill feature-icon"></i>
+            <h3 class="feature-title">Gestion des Rendez-vous</h3>
+            <p class="feature-description">Planification et suivi des rendez-vous</p>
+            <ul class="feature-list">
+              <li>Calendrier interactif</li>
+              <li>Prise de rendez-vous rapide</li>
+              <li>Modification et annulation</li>
+              <li>Rappels automatiques</li>
+              <li>Gestion des disponibilités</li>
+              <li>Vue par jour, semaine, mois</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Fiches de Soins -->
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <i class="bi bi-clipboard2-heart-fill feature-icon"></i>
+            <h3 class="feature-title">Fiches de Soins</h3>
+            <p class="feature-description">Suivi détaillé des prestations</p>
+            <ul class="feature-list">
+              <li>Création de fiches personnalisées</li>
+              <li>Enregistrement des prestations</li>
+              <li>Photos avant/après</li>
+              <li>Notes et observations</li>
+              <li>Produits utilisés</li>
+              <li>Historique complet des soins</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Statistiques -->
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <i class="bi bi-graph-up-arrow feature-icon"></i>
+            <h3 class="feature-title">Statistiques et Analyses</h3>
+            <p class="feature-description">Tableaux de bord et rapports détaillés</p>
+            <ul class="feature-list">
+              <li>Chiffre d'affaires en temps réel</li>
+              <li>Graphiques d'évolution</li>
+              <li>Prestations les plus demandées</li>
+              <li>Taux de fidélisation</li>
+              <li>Analyse de la clientèle</li>
+              <li>Rapports exportables</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Gestion des Stocks -->
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <i class="bi bi-box-seam-fill feature-icon"></i>
+            <h3 class="feature-title">Gestion des Stocks</h3>
+            <p class="feature-description">Suivi des produits et inventaire</p>
+            <ul class="feature-list">
+              <li>Inventaire des produits</li>
+              <li>Alertes de stock bas</li>
+              <li>Suivi des commandes</li>
+              <li>Gestion des fournisseurs</li>
+              <li>Historique des mouvements</li>
+              <li>Valorisation du stock</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Facturation -->
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <i class="bi bi-receipt-cutoff feature-icon"></i>
+            <h3 class="feature-title">Facturation</h3>
+            <p class="feature-description">Création et gestion des factures</p>
+            <ul class="feature-list">
+              <li>Génération de factures</li>
+              <li>Devis personnalisés</li>
+              <li>Encaissements multiples</li>
+              <li>TVA et remises</li>
+              <li>Numérotation automatique</li>
+              <li>Export PDF des factures</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Communication -->
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <i class="bi bi-chat-dots-fill feature-icon"></i>
+            <h3 class="feature-title">Communication Client</h3>
+            <p class="feature-description">Outils de communication intégrés</p>
+            <ul class="feature-list">
+              <li>SMS de rappel</li>
+              <li>Emails automatiques</li>
+              <li>Campagnes promotionnelles</li>
+              <li>Newsletters</li>
+              <li>Messages personnalisés</li>
+              <li>Historique des envois</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Sécurité et Sauvegarde -->
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <i class="bi bi-shield-fill-check feature-icon"></i>
+            <h3 class="feature-title">Sécurité et Sauvegarde</h3>
+            <p class="feature-description">Protection des données et confidentialité</p>
+            <ul class="feature-list">
+              <li>Authentification sécurisée</li>
+              <li>Gestion des droits d'accès</li>
+              <li>Sauvegarde automatique</li>
+              <li>Chiffrement des données</li>
+              <li>Conformité RGPD</li>
+              <li>Restauration des données</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Multi-dispositifs -->
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <i class="bi bi-phone-fill feature-icon"></i>
+            <h3 class="feature-title">Multi-dispositifs</h3>
+            <p class="feature-description">Accessibilité partout, tout le temps</p>
+            <ul class="feature-list">
+              <li>Version web responsive</li>
+              <li>Application mobile</li>
+              <li>Tablette optimisée</li>
+              <li>Synchronisation en temps réel</li>
+              <li>Mode hors ligne</li>
+              <li>Cloud sécurisé</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Personnalisation -->
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <i class="bi bi-gear-fill feature-icon"></i>
+            <h3 class="feature-title">Personnalisation</h3>
+            <p class="feature-description">Adaptez l'application à vos besoins</p>
+            <ul class="feature-list">
+              <li>Interface personnalisable</li>
+              <li>Paramètres configurables</li>
+              <li>Services personnalisés</li>
+              <li>Tarifs sur mesure</li>
+              <li>Templates de documents</li>
+              <li>Widgets et raccourcis</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Rapports et Exports -->
+        <div class="col-md-6 col-lg-4">
+          <div class="feature-card">
+            <i class="bi bi-file-earmark-bar-graph-fill feature-icon"></i>
+            <h3 class="feature-title">Rapports et Exports</h3>
+            <p class="feature-description">Exportez vos données facilement</p>
+            <ul class="feature-list">
+              <li>Export Excel et CSV</li>
+              <li>Génération de PDF</li>
+              <li>Rapports personnalisés</li>
+              <li>Filtres avancés</li>
+              <li>Archivage des données</li>
+              <li>Impression optimisée</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===============================================
+       FOOTER
+       =============================================== -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="footer-logo">
+            <i class="bi bi-scissors"></i> ND COLOR
+          </div>
+          <p style="color: rgba(251, 246, 255, 0.7);">
+            Application professionnelle de gestion de salon de coiffure<br>
+            Version 2.0.0 avec base de données MySQL
+          </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p style="color: rgba(251, 246, 255, 0.9); margin-bottom: 0.5rem;">
+            <strong>Développé par</strong><br>
+            Jean-Claude Lugo - MODE 83
+          </p>
+          <p style="color: rgba(251, 246, 255, 0.7); font-size: 0.9rem;">
+            Centre de formation du numérique et des innovations<br>
+            Draguignan, France
+          </p>
+        </div>
+      </div>
+      <hr style="border-color: rgba(163, 91, 216, 0.3); margin: 2rem 0;">
+      <div class="row">
+        <div class="col-12 text-center">
+          <p style="color: rgba(251, 246, 255, 0.6); margin: 0;">
+            © 2025 ND COLOR - Tous droits réservés
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================
+       🚀 BOUTON RETOUR HAUT DE PAGE ÉPOUSTOUFLANT
+       ======================================================== -->
+  <button type="button" id="scrollTop" aria-label="Retour en haut de page" title="Remonter en haut">
+    <!-- Cercles d'effet de vague -->
+    <span class="scroll-ring scroll-ring-1"></span>
+    <span class="scroll-ring scroll-ring-2"></span>
+    <span class="scroll-ring scroll-ring-3"></span>
+    
+    <!-- Container principal de l'icône -->
+    <span class="scroll-icon-wrapper">
+      <!-- Icône flèche SVG animée -->
+      <svg class="scroll-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Flèche principale -->
+        <path class="arrow-path" d="M12 19V5M5 12l7-7 7 7"/>
+        <!-- Trait de vitesse 1 -->
+        <path class="speed-line speed-line-1" d="M12 14V10" opacity="0.6"/>
+        <!-- Trait de vitesse 2 -->
+        <path class="speed-line speed-line-2" d="M12 17V13" opacity="0.4"/>
+      </svg>
+    </span>
+    
+    <!-- Particules scintillantes -->
+    <span class="sparkle-scroll sparkle-scroll-1">✨</span>
+    <span class="sparkle-scroll sparkle-scroll-2">✨</span>
+    <span class="sparkle-scroll sparkle-scroll-3">✨</span>
+    
+    <!-- Texte d'indication (visible au hover sur desktop) -->
+    <span class="scroll-tooltip">Haut de page</span>
+  </button>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // ========================================================
+    // 🎨 EFFET DE PARTICULES ANIMÉES EN ARRIÈRE-PLAN
+    // ========================================================
+    
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles-bg');
+      const particleCount = 50;
+
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        const size = Math.random() * 4 + 2;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.animationDelay = `${Math.random() * 20}s`;
+        particle.style.animationDuration = `${Math.random() * 20 + 20}s`;
+        
+        particlesContainer.appendChild(particle);
+      }
+    }
+
+    // ========================================================
+    // 📜 EFFET DE SCROLL SUR LA NAVBAR
+    // ========================================================
+    
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar-custom');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // ========================================================
+    // 🚀 BOUTON RETOUR HAUT DE PAGE - EFFET ASCENSEUR LUXUEUX
+    // ========================================================
+    
+    const scrollBtn = document.getElementById('scrollTop');
+    const scrollArrow = scrollBtn ? scrollBtn.querySelector('.scroll-arrow') : null;
+    const scrollRings = scrollBtn ? scrollBtn.querySelectorAll('.scroll-ring') : [];
+    
+    if (scrollBtn) {
+      let isScrolling = false;
+      
+      console.log('%c🚀 Bouton MD COLOR : TOUJOURS VISIBLE', 'font-size: 14px; color: #ffe08a; font-weight: bold; background: rgba(163, 91, 216, 0.2); padding: 5px 10px; border-radius: 5px;');
+      
+      scrollBtn.addEventListener('click', function() {
+        if (isScrolling) return;
+        isScrolling = true;
+        
+        const startPosition = window.pageYOffset;
+        const startTime = performance.now();
+        const duration = Math.min(2500, Math.max(800, startPosition / 1.5));
+        
+        scrollBtn.style.transform = 'scale(0.9) rotate(360deg)';
+        setTimeout(() => {
+          scrollBtn.style.transform = '';
+        }, 300);
+        
+        scrollRings.forEach((ring, index) => {
+          setTimeout(() => {
+            ring.style.opacity = '1';
+            ring.style.transform = 'scale(2)';
+            setTimeout(() => {
+              ring.style.opacity = '0';
+              ring.style.transform = 'scale(1)';
+            }, 400);
+          }, index * 100);
+        });
+        
+        function easeInOutCubic(t) {
+          return t < 0.5
+            ? 4 * t * t * t
+            : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+        
+        function animateScroll(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const easeProgress = easeInOutCubic(progress);
+          const currentPosition = startPosition * (1 - easeProgress);
+          
+          window.scrollTo(0, currentPosition);
+          
+          if (scrollArrow) {
+            const rotationAngle = progress * 720;
+            scrollArrow.style.transform = `rotate(${rotationAngle}deg) scale(${1 + progress * 0.2})`;
+          }
+          
+          const hue = 240 + (progress * 60);
+          scrollBtn.style.filter = `hue-rotate(${hue - 240}deg) brightness(${1 + progress * 0.3})`;
+          
+          if (progress < 0.98) {
+            requestAnimationFrame(animateScroll);
+          } else {
+            window.scrollTo(0, 0);
+            
+            scrollBtn.style.filter = '';
+            if (scrollArrow) {
+              scrollArrow.style.transform = '';
+            }
+            
+            scrollBtn.style.transform = 'scale(1.3) rotate(-10deg)';
+            scrollBtn.style.boxShadow = '0 0 50px rgba(255, 208, 90, 0.8), 0 0 100px rgba(255, 137, 194, 0.6)';
+            
+            const sparkles = scrollBtn.querySelectorAll('.sparkle-scroll');
+            sparkles.forEach((sparkle, index) => {
+              sparkle.style.animation = 'none';
+              setTimeout(() => {
+                sparkle.style.opacity = '1';
+                sparkle.style.transform = `translate(${Math.cos(index * 120) * 30}px, ${Math.sin(index * 120) * 30}px) scale(1.5)`;
+              }, 10);
+              
+              setTimeout(() => {
+                sparkle.style.opacity = '0';
+                sparkle.style.transform = '';
+                sparkle.style.animation = '';
+              }, 500);
+            });
+            
+            setTimeout(() => {
+              scrollBtn.style.transform = '';
+              scrollBtn.style.boxShadow = '';
+              isScrolling = false;
+            }, 400);
+          }
+        }
+        
+        requestAnimationFrame(animateScroll);
+      });
+      
+      if (window.innerWidth > 768) {
+        scrollBtn.addEventListener('mousemove', (e) => {
+          const rect = scrollBtn.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          
+          const moveX = x * 0.15;
+          const moveY = y * 0.15;
+          
+          scrollBtn.style.transform = `translate(${moveX}px, ${moveY}px) scale(1.05)`;
+        });
+        
+        scrollBtn.addEventListener('mouseleave', () => {
+          scrollBtn.style.transform = '';
+        });
+      }
+      
+      scrollBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          scrollBtn.click();
+        }
+      });
+    }
+
+    // ========================================================
+    // 🎬 ANIMATION DES CARTES AU SCROLL
+    // ========================================================
+    
+    const cardsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '0';
+          entry.target.style.transform = 'translateY(50px)';
+          setTimeout(() => {
+            entry.target.style.transition = 'all 0.6s ease-out';
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }, 100);
+          cardsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.feature-card').forEach(card => {
+      cardsObserver.observe(card);
+    });
+
+    // Initialiser les particules
+    document.addEventListener('DOMContentLoaded', function() {
+      createParticles();
+      console.log('%c🎨 Fonctionnalités MD COLOR chargées avec succès !', 'font-size: 16px; color: #ffe08a; font-weight: bold;');
+      console.log('%c💻 Développé par Jean-Claude Lugo - MODE 83', 'font-size: 14px; color: #ffb6a1;');
+    });
+  </script>
+
+</body>
+</html>
